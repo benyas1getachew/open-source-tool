@@ -14,5 +14,8 @@ dependencies = [
     "pyyaml>=6.0",
 ]
 
+[project.optional-dependencies]
+ollama = ["ollama>=0.6.2"]
+
 [tool.hatch.build.targets.wheel]
 packages = ["src/prompteval"]
