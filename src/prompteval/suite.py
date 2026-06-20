@@ -21,5 +21,6 @@ def load_suite(path):
     suite = Suite(**raw)
     # normalize trailing whitespace that block scalars love to add
     for c in suite.cases:
-        c.expected = c.expected.strip()
+        if c.expected is not None:
+            c.expected = c.expected.strip()
     return suite
