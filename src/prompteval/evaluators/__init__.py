@@ -1,9 +1,11 @@
 from .contains import contains
 from .exact import exact
+from .regex import regex
 
 REGISTRY = {
     "exact": exact,
     "contains": contains,
+    "regex": regex,
 }
 
 
