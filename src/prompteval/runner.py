@@ -23,14 +23,15 @@ def run_case(case, provider):
         return Result(case=case.label(), output="", passed=False, error=str(e))
     dt = (time.perf_counter() - t0) * 1000
     fn = get_evaluator(case.evaluator)
-    passed = fn(out, case.expected, **case.options)
+    verdict = fn(out, case.expected, **case.options)
     return Result(
         case=case.label(),
         output=out,
-        passed=passed,
-        score=1.0 if passed else 0.0,
+        passed=verdict.passed,
+        score=verdict.score,
         latency_ms=round(dt, 2),
         tokens=rough_tokens(out),
+        detail=verdict.detail,
     )
 
 

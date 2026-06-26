@@ -1,7 +1,9 @@
+from .base import EvalResult
+
+
 def exact(output, expected, **opts):
     """exact string match after stripping surrounding whitespace."""
     a = output.strip()
     b = (expected or "").strip()
-    if opts.get("ignore_case"):
-        return a.lower() == b.lower()
-    return a == b
+    ok = a.lower() == b.lower() if opts.get("ignore_case") else a == b
+    return EvalResult.of(ok)
