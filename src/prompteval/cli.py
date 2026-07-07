@@ -26,7 +26,7 @@ def _render(results):
 
 
 @app.command()
-def run(suite: str, provider: str = "mock", report: str = None):
+def run(suite: str, provider: str = "mock", report: str = None, save_baseline: str = None):
     """run a suite against a provider and print a results table."""
     s = load_suite(suite)
     prov = get_provider(provider)
@@ -36,6 +36,9 @@ def run(suite: str, provider: str = "mock", report: str = None):
     console.print(f"{passed}/{len(results)} passed")
     if report:
         Path(report).write_text(json.dumps([r.as_dict() for r in results], indent=2))
+    if save_baseline:
+        from .baseline import save_baseline as _save
+        _save(results, save_baseline)
     raise typer.Exit(0 if passed == len(results) else 1)
 
 
