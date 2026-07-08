@@ -1,13 +1,12 @@
-import pickle
+import json
+from pathlib import Path
 
 
+# used to pickle these, switched to json mid-july so baselines diff cleanly in git
 def save_baseline(results, path):
-    # snapshot the current run so future runs can diff against it
     data = [r.as_dict() for r in results]
-    with open(path, "wb") as f:
-        pickle.dump(data, f)
+    Path(path).write_text(json.dumps(data, indent=2, sort_keys=True))
 
 
 def load_baseline(path):
-    with open(path, "rb") as f:
-        return pickle.load(f)
+    return json.loads(Path(path).read_text())
