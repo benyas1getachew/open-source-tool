@@ -45,17 +45,21 @@ def run(suite: str, provider: str = "mock", report: str = None, save_baseline: s
 @app.command()
 def diff(baseline: str, suite: str, provider: str = "mock"):
     """rerun a suite and compare it against a saved baseline."""
-    from .baseline import load_baseline
+    from .baseline import compare, load_baseline
 
-    base = {r["case"]: r for r in load_baseline(baseline)}
+    base = load_baseline(baseline)
     s = load_suite(suite)
     results = run_suite(s, get_provider(provider))
-    for r in results:
-        old = base.get(r.case)
-        if old is None:
-            console.print(f"[yellow]new[/yellow]    {r.case}")
-        elif old["passed"] != r.passed:
-            console.print(f"changed {r.case}: {old['passed']} -> {r.passed}")
+    changes = compare(base, results)
+    for c in changes["regressions"]:
+        console.print(f"[red]regression[/red]  {c}")
+    for c in changes["improvements"]:
+        console.print(f"[green]improved[/green]    {c}")
+    for c in changes["new"]:
+        console.print(f"[yellow]new[/yellow]        {c}")
+    if not any(changes.values()):
+        console.print("no changes vs baseline")
+    raise typer.Exit(1 if changes["regressions"] else 0)
 
 
 if __name__ == "__main__":

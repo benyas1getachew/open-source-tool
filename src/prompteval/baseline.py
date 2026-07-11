@@ -10,3 +10,18 @@ def save_baseline(results, path):
 
 def load_baseline(path):
     return json.loads(Path(path).read_text())
+
+
+def compare(baseline, results):
+    """classify current results against a baseline (list of dicts)."""
+    base = {r["case"]: r for r in baseline}
+    out = {"regressions": [], "improvements": [], "new": []}
+    for r in results:
+        old = base.get(r.case)
+        if old is None:
+            out["new"].append(r.case)
+        elif old["passed"] and not r.passed:
+            out["regressions"].append(r.case)
+        elif not old["passed"] and r.passed:
+            out["improvements"].append(r.case)
+    return out
