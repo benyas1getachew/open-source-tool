@@ -62,5 +62,16 @@ def diff(baseline: str, suite: str, provider: str = "mock"):
     raise typer.Exit(1 if changes["regressions"] else 0)
 
 
+@app.command()
+def compare(suite: str, providers: str = "mock"):
+    """run the same suite against several providers (comma separated)."""
+    s = load_suite(suite)
+    names = [p.strip() for p in providers.split(",") if p.strip()]
+    for name in names:
+        results = run_suite(s, get_provider(name))
+        passed = sum(1 for r in results if r.passed)
+        console.print(f"{name}: {passed}/{len(results)} passed")
+
+
 if __name__ == "__main__":
     app()

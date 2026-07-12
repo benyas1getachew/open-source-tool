@@ -18,6 +18,7 @@ dependencies = [
 
 [project.optional-dependencies]
 ollama = ["ollama>=0.6.2"]
+groq = ["groq>=1.4.0"]
 
 [project.scripts]
 prompteval = "prompteval.cli:app"
