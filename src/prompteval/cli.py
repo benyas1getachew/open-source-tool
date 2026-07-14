@@ -64,13 +64,33 @@ def diff(baseline: str, suite: str, provider: str = "mock"):
 
 @app.command()
 def compare(suite: str, providers: str = "mock"):
-    """run the same suite against several providers (comma separated)."""
+    """run the same suite against several providers (comma separated) and show a matrix."""
     s = load_suite(suite)
     names = [p.strip() for p in providers.split(",") if p.strip()]
+    by_prov = {name: run_suite(s, get_provider(name)) for name in names}
+
+    scored = {c.label(): {} for c in s.cases}
     for name in names:
-        results = run_suite(s, get_provider(name))
-        passed = sum(1 for r in results if r.passed)
-        console.print(f"{name}: {passed}/{len(results)} passed")
+        for r in by_prov[name]:
+            scored[r.case][name] = r
+
+    t = Table(show_header=True, header_style="bold")
+    t.add_column("case")
+    for name in names:
+        t.add_column(name, justify="center")
+    for label in scored:
+        row = [label]
+        for name in names:
+            r = scored[label].get(name)
+            row.append("ok" if (r and r.passed) else "FAIL")
+        t.add_row(*row)
+    console.print(t)
+
+    totals = {name: sum(1 for r in by_prov[name] if r.passed) for name in names}
+    for name in names:
+        console.print(f"{name}: {totals[name]}/{len(s.cases)}")
+    winner = max(totals, key=totals.get)
+    console.print(f"winner: {winner}")
 
 
 if __name__ == "__main__":
