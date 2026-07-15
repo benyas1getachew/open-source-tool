@@ -1,11 +1,13 @@
 from .contains import contains
 from .exact import exact
 from .regex import regex
+from .similarity import similarity
 
 REGISTRY = {
     "exact": exact,
     "contains": contains,
     "regex": regex,
+    "similarity": similarity,
 }
 
 
