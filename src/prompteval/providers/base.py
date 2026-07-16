@@ -11,3 +11,7 @@ class Provider(abc.ABC):
     @abc.abstractmethod
     def generate(self, prompt: str, **kwargs) -> str:
         raise NotImplementedError
+
+    def embed(self, text: str):
+        # only providers that support it override this
+        raise NotImplementedError(f"{self.name} provider has no embeddings")

@@ -23,7 +23,7 @@ def run_case(case, provider):
         return Result(case=case.label(), output="", passed=False, error=str(e))
     dt = (time.perf_counter() - t0) * 1000
     fn = get_evaluator(case.evaluator)
-    verdict = fn(out, case.expected, **case.options)
+    verdict = fn(out, case.expected, provider=provider, **case.options)
     return Result(
         case=case.label(),
         output=out,

@@ -23,3 +23,7 @@ class OllamaProvider(Provider):
     def generate(self, prompt, **kwargs):
         resp = self._client_().generate(model=self.model, prompt=prompt, options=kwargs or None)
         return resp["response"]
+
+    def embed(self, text):
+        resp = self._client_().embeddings(model=self.model, prompt=text)
+        return resp["embedding"]
