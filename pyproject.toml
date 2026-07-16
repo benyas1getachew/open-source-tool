@@ -14,7 +14,6 @@ dependencies = [
     "pyyaml>=6.0",
     "typer>=0.26",
     "rich>=15.0",
-    "sentence-transformers",
 ]
 
 [project.optional-dependencies]
