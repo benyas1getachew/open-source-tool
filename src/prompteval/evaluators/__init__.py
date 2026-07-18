@@ -1,5 +1,6 @@
 from .contains import contains
 from .exact import exact
+from .llm_judge import llm_judge
 from .regex import regex
 from .similarity import similarity
 
@@ -8,6 +9,7 @@ REGISTRY = {
     "contains": contains,
     "regex": regex,
     "similarity": similarity,
+    "llm_judge": llm_judge,
 }
 
 
