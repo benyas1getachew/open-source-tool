@@ -1,5 +1,4 @@
 import json
-from pathlib import Path
 
 import typer
 from rich.console import Console
@@ -35,7 +34,8 @@ def run(suite: str, provider: str = "mock", report: str = None, save_baseline: s
     passed = sum(1 for r in results if r.passed)
     console.print(f"{passed}/{len(results)} passed")
     if report:
-        Path(report).write_text(json.dumps([r.as_dict() for r in results], indent=2))
+        from .report import write_report
+        write_report(results, report)
     if save_baseline:
         from .baseline import save_baseline as _save
         _save(results, save_baseline)
