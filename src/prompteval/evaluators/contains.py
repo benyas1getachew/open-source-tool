@@ -3,4 +3,7 @@ from .base import EvalResult
 
 def contains(output, expected, **opts):
     # true if expected shows up anywhere in the output
-    return EvalResult.of((expected or "") in output)
+    exp = expected or ""
+    if opts.get("ignore_case"):
+        return EvalResult.of(exp.lower() in output.lower())
+    return EvalResult.of(exp in output)

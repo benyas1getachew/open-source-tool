@@ -18,6 +18,12 @@ def test_contains():
     assert r.passed
 
 
+def test_contains_ignore_case():
+    ev = get_evaluator("contains")
+    assert ev("The Answer Is 42", "answer", ignore_case=True).passed
+    assert not ev("The Answer", "answer").passed
+
+
 def test_regex():
     ev = get_evaluator("regex")
     assert ev("order id ABC-123", r"[A-Z]+-\d+").passed
