@@ -6,6 +6,7 @@ build-backend = "hatchling.build"
 name = "prompteval"
 version = "0.1.0"
 description = "pytest for prompts - run prompt suites against llms and catch regressions"
+readme = "README.md"
 requires-python = ">=3.10"
 license = { text = "MIT" }
 authors = [{ name = "Benyas Getachew", email = "benyas1asnake@gmail.com" }]
