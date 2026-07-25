@@ -1,4 +1,5 @@
 import json
+from pathlib import Path
 
 import typer
 from rich.console import Console
@@ -10,6 +11,21 @@ from .suite import load_suite
 
 app = typer.Typer(add_completion=False, help="pytest for prompts")
 console = Console()
+
+TEMPLATE = """\
+# a prompteval suite. run it with: prompteval run suite.yaml --provider mock
+name: my suite
+cases:
+  - name: capital
+    input: "what is the capital of france?"
+    expected: "Paris"
+    evaluator: contains
+
+  - name: math
+    input: "what is 2 + 2? reply with just the number"
+    expected: "4"
+    evaluator: exact
+"""
 
 
 def _render(results):
@@ -91,6 +107,17 @@ def compare(suite: str, providers: str = "mock"):
         console.print(f"{name}: {totals[name]}/{len(s.cases)}")
     winner = max(totals, key=totals.get)
     console.print(f"winner: {winner}")
+
+
+@app.command()
+def init(path: str = typer.Argument("suite.yaml")):
+    """write a starter suite file you can edit."""
+    p = Path(path)
+    if p.exists():
+        typer.echo(f"{path} already exists, not overwriting")
+        raise typer.Exit(1)
+    p.write_text(TEMPLATE)
+    typer.echo(f"wrote {path}")
 
 
 if __name__ == "__main__":
