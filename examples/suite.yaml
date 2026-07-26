@@ -1,0 +1,24 @@
+name: capitals and basic facts
+provider: ollama:llama3.1
+cases:
+  - name: france-capital
+    input: "what is the capital of france? answer with just the city name."
+    expected: "Paris"
+    evaluator: contains
+    options: { ignore_case: true }
+
+  - name: two-plus-two
+    input: "what is 2 + 2? reply with only the number."
+    expected: "4"
+    evaluator: exact
+
+  - name: json-shape
+    input: "give me a json object with a name field set to bob. only the json."
+    expected: '"name"'
+    evaluator: contains
+
+  - name: greeting-similarity
+    input: "say hello to someone in a warm, friendly way"
+    expected: "hello there, so good to see you"
+    evaluator: similarity
+    options: { threshold: 0.4 }
