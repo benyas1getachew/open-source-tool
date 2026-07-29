@@ -43,3 +43,25 @@ exit code is 0 if everything passed and 1 if anything failed, so it slots straig
 - `regex` - expected is a regex, searched in the output
 - `similarity` - cosine over the provider's embeddings, `threshold` option
 - `llm_judge` - a model grades the answer 1-5 against the reference, `rubric` / `threshold` options
+
+## catching regressions
+
+save a run as a baseline, then diff a later run against it:
+
+```bash
+prompteval run suite.yaml --provider ollama:llama3.1 --save-baseline base.json
+# tweak a prompt...
+prompteval diff base.json suite.yaml --provider ollama:llama3.1
+```
+
+`diff` exits non-zero when a case that used to pass now fails, which is the thing worth blocking a
+merge on. `compare` runs one suite across several providers and prints a matrix.
+
+## providers
+
+- `mock` - deterministic, no network. this is what the tests run against.
+- `ollama` - local models, needs ollama running and the model pulled (`ollama pull llama3.1`).
+- `groq` - set `GROQ_API_KEY`, install the extra with `pip install -e ".[groq]"`.
+
+latency and token numbers are rough - tokens are estimated as chars/4, not a real tokenizer. fine
+for relative comparisons, don't read them as exact.
