@@ -18,6 +18,14 @@ def to_markdown(results):
     return "\n".join(lines)
 
 
+def to_csv(results):
+    # half-baked, proper quoting via the csv module is a TODO. not wired into write_report yet
+    rows = ["case,passed,score,latency_ms"]
+    for r in results:
+        rows.append(f"{r.case},{r.passed},{r.score},{r.latency_ms}")
+    return "\n".join(rows)
+
+
 def write_report(results, path):
     p = Path(path)
     if p.suffix == ".md":

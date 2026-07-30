@@ -18,6 +18,7 @@ def run_case(case, provider):
     t0 = time.perf_counter()
     try:
         out = provider.generate(case.input)
+        # print("raw:", repr(out))
     except Exception as e:
         log.warning("provider %s failed on %s: %s", provider.name, case.label(), e)
         return Result(case=case.label(), output="", passed=False, error=str(e))
@@ -36,6 +37,7 @@ def run_case(case, provider):
 
 
 def run_suite(suite, provider):
+    # TODO run cases in parallel - they're independent and this is slow over a network provider
     results = []
     for c in suite.cases:
         results.append(run_case(c, provider))
